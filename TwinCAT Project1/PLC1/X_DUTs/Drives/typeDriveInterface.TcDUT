@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
   <DUT Name="typeDriveInterface" Id="{c1484954-57b3-4dc6-91c2-851796ca622a}">
     <Declaration><![CDATA[TYPE typeDriveInterface :
 STRUCT
@@ -18,11 +18,11 @@ STRUCT
 	
 	
 	//speeds and feeds
-	TargetPosn: LREAL;
-	TargetVelo: LREAL;
-	TargetAcc:LREAL;
-	TargetDec:LREAL;
-	TargetJerk:LREAL;
+	TargetPosn: LREAL := 1;
+	TargetVelo: LREAL := 100;
+	TargetAcc:LREAL := 100;
+	TargetDec:LREAL := 100;
+	TargetJerk:LREAL := 100;
 	
 	//feedback value from drive
 	actualPosn:LREAL;

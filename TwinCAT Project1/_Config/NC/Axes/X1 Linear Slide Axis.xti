@@ -1411,9 +1411,9 @@ External Setpoint Generation:
 		<AxisPara>
 			<OtherSettings AllowMotionCmdToSlave="true"/>
 		</AxisPara>
-		<Encoder Name="Enc" EncType="4">
-			<EncPara MaxCount="#x0000ffff">
-				<Inc RefMode="2" RefSoftSyncMask="#x0000ffff"/>
+		<Encoder Name="Enc" EncType="1">
+			<EncPara>
+				<Inc RefSoftSyncMask="#x0000ffff"/>
 			</EncPara>
 			<Vars VarGrpType="1">
 				<Name>Inputs</Name>
@@ -1565,7 +1565,7 @@ External Setpoint Generation:
 	</Axis>
 	<Mappings>
 		<OwnerA>
-			<OwnerB Name="TIID^Device 6 (EtherCAT)^Term 8 (EK1200)^Term 22 (EL7031)">
+			<OwnerB Name="TIID^Device 6 (EtherCAT)^Term 8 (EK1200)^X Axis (EL7031)">
 				<Link VarA="Drive^Inputs^In^nState1" VarB="STM Status^Status^Error" Size="1" OffsA="3"/>
 				<Link VarA="Drive^Inputs^In^nState1" VarB="STM Status^Status^Moving negative" Size="1" OffsA="5"/>
 				<Link VarA="Drive^Inputs^In^nState1" VarB="STM Status^Status^Moving positive" Size="1" OffsA="4"/>
