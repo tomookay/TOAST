@@ -665,6 +665,12 @@
       <SubType>Code</SubType>
       <DependentUpon>Visualization Manager.TcVMO</DependentUpon>
     </Compile>
+    <Compile Include="PLC\FBs\Axis\Y1\Axis_Y1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PLC\FBs\Axis\Z1\Axis_Z1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="PLC\FBs\Diagnostic\EtherCAT\enumEtherCATstate.TcGVL">
       <SubType>Code</SubType>
       <LinkAlways>true</LinkAlways>
@@ -724,7 +730,10 @@
     <Compile Include="PLC\FBs\Diagnostic\ProfiNet\ProfiNETImages.TcIPO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="PLC\FBs\Drives\FB_DriveMotionInit.TcPOU">
+    <Compile Include="PLC\FBs\Axis\FB_DriveMotionInit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PLC\FBs\Axis\X1\Axis_X1.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="PLC\FBs\FBs\FB_ApplyLocks.TcPOU">
@@ -2986,17 +2995,14 @@
     <Compile Include="PlcTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="PLC\FBs\Drives\driveGlobals.TcGVL">
+    <Compile Include="PLC\FBs\Axis\driveGlobals.TcGVL">
       <SubType>Code</SubType>
       <LinkAlways>true</LinkAlways>
     </Compile>
-    <Compile Include="PLC\FBs\Drives\driveTestCall.TcPOU">
+    <Compile Include="PLC\FBs\Axis\FB_DriveInterface.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="PLC\FBs\Drives\FB_DriveInterface.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="PLC\FBs\Drives\FB_DriveMotion.TcPOU">
+    <Compile Include="PLC\FBs\Axis\FB_DriveMotion.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="PLC\FBs\FBs\FB_CheckMessageBounds.TcPOU">
@@ -3385,6 +3391,9 @@
     <Folder Include="HMI1\Screens\System" />
     <Folder Include="HMI1\Screens\Units" />
     <Folder Include="Data Collection" />
+    <Folder Include="PLC\FBs\Axis\Z1" />
+    <Folder Include="PLC\FBs\Axis\Y1" />
+    <Folder Include="PLC\FBs\Axis\X1" />
     <Folder Include="PLC\Safety\enumHardware" />
     <Folder Include="PLC\Safety\enumProgram" />
     <Folder Include="PLC\System\IPCDiag" />
@@ -3481,7 +3490,7 @@
     <Folder Include="HMI1\Logic" />
     <Folder Include="HMI1\Screens\Dialogs" />
     <Folder Include="PLC\FBs" />
-    <Folder Include="PLC\FBs\Drives" />
+    <Folder Include="PLC\FBs\Axis" />
     <Folder Include="PLC\FBs\FBs\Motions" />
     <Folder Include="HMI1" />
     <Folder Include="HMI1\Data" />

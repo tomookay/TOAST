@@ -258,12 +258,12 @@
                               <d n="TypeNodeAttributesData" t="CaseInsensitiveHashtable" ckt="String" cvt="String">
                                 <v>Visible</v>
                                 <v>False</v>
-                                <v>ieccodeconversion_array</v>
-                                <v></v>
-                                <v>VisibleChildren</v>
-                                <v>True</v>
                                 <v>DefaultArraySize</v>
                                 <v>5</v>
+                                <v>VisibleChildren</v>
+                                <v>True</v>
+                                <v>ieccodeconversion_array</v>
+                                <v></v>
                                 <v>''NORMAL__COMMENT</v>
                                 <v> We hide this node to prevent having two References nodes
  Nevertheless we want to make sure that the children are displayed</v>
@@ -319,8 +319,8 @@
                         <o n="TypeNodeAttributes" t="TypeNodeAttributes2">
                           <v n="AttrFlags">81920UL</v>
                           <d n="TypeNodeAttributesData" t="CaseInsensitiveHashtable" ckt="String" cvt="String">
-                            <v>conditionalshow</v>
-                            <v>visu_elemdev</v>
+                            <v>DisplayFrameReferencesConfiguration</v>
+                            <v></v>
                             <v>DescriptionTextId</v>
                             <v>TL_ElementProperties.Desc_ReferencedVisus</v>
                             <v>SortFlag</v>
@@ -331,14 +331,14 @@
                             <v>Simple|Standard</v>
                             <v>DynamicArray</v>
                             <v></v>
-                            <v>DisplayFrameReferencesConfiguration</v>
-                            <v></v>
+                            <v>conditionalshow</v>
+                            <v>visu_elemdev</v>
                             <v>FrameReferences</v>
                             <v></v>
-                            <v>Storable</v>
-                            <v>True</v>
                             <v>DisplayTextId</v>
                             <v>TL_ElementProperties.References</v>
+                            <v>Storable</v>
+                            <v>True</v>
                           </d>
                           <v n="ConvDone">true</v>
                         </o>
@@ -1167,7 +1167,7 @@
                     </o>
                     <o>
                       <v n="Id">1943969894L</v>
-                      <v n="Value" t="Int16">5</v>
+                      <v n="Value" t="Int16">3</v>
                     </o>
                     <o>
                       <v n="Id">1970058906L</v>
@@ -1471,9 +1471,9 @@
                     <o>
                       <v n="Id">3234392039L</v>
                       <o n="Value" t="DataVariableInformation">
-                        <v n="DataArrayType">"ARRAY [1..99] OF STRING(80)"</v>
+                        <v n="DataArrayType">"ARRAY [1..gNumAxisNC] OF STRING(80)"</v>
                         <v n="ColumnCount">1</v>
-                        <v n="RowCount">99</v>
+                        <v n="RowCount">3</v>
                         <v n="FirstColumnIndex">0</v>
                         <v n="FirstRowIndex">1</v>
                         <a n="ColumnTypes" cet="TypeClass">
@@ -1483,9 +1483,18 @@
                           <v>driveGlobals.tAxisList[INDEX]</v>
                         </a>
                         <v n="BaseType">true</v>
-                        <n n="Bounds" />
+                        <a n="Bounds" cet="ArrayBound">
+                          <o>
+                            <v n="Identifier">"driveGlobals.gNumAxisNC"</v>
+                            <v n="Value">3</v>
+                          </o>
+                        </a>
                         <v n="ArrayType" t="EArrayType">OneDimensional</v>
                       </o>
+                    </o>
+                    <o>
+                      <v n="Id">1128707560L</v>
+                      <v n="Value">"Axis.gNumAxisInSystem"</v>
                     </o>
                     <o>
                       <v n="Id">1636817830L</v>
@@ -1496,24 +1505,8 @@
                       <v n="Value">"driveGlobals.tAxisList[INDEX]"</v>
                     </o>
                     <o>
-                      <v n="Id">2232123230L</v>
-                      <v n="Value">"driveGlobals.tAxisList[INDEX]"</v>
-                    </o>
-                    <o>
-                      <v n="Id">2685023577L</v>
-                      <v n="Value">"driveGlobals.tAxisList[INDEX]"</v>
-                    </o>
-                    <o>
-                      <v n="Id">4036189354L</v>
-                      <v n="Value">225</v>
-                    </o>
-                    <o>
-                      <v n="Id">3669839856L</v>
-                      <v n="Value">"HCENTER"</v>
-                    </o>
-                    <o>
                       <v n="Id">2318311169L</v>
-                      <v n="Value">99</v>
+                      <v n="Value">3</v>
                     </o>
                     <o>
                       <v n="Id">3146216842L</v>
@@ -1524,12 +1517,24 @@
                       <v n="Value">true</v>
                     </o>
                     <o>
+                      <v n="Id">2232123230L</v>
+                      <v n="Value">"driveGlobals.tAxisList[INDEX]"</v>
+                    </o>
+                    <o>
+                      <v n="Id">2685023577L</v>
+                      <v n="Value">"driveGlobals.tAxisList[INDEX]"</v>
+                    </o>
+                    <o>
                       <v n="Id">175837068L</v>
                       <v n="Value">false</v>
                     </o>
                     <o>
-                      <v n="Id">1128707560L</v>
-                      <v n="Value">"Axis.gNumAxisInSystem"</v>
+                      <v n="Id">4036189354L</v>
+                      <v n="Value">225</v>
+                    </o>
+                    <o>
+                      <v n="Id">3669839856L</v>
+                      <v n="Value">"HCENTER"</v>
                     </o>
                   </l>
                 </o>
@@ -17040,16 +17045,18 @@
           <o n="GeneratedLMMDescriptions" t="GeneratedLanguageModelEntriesData">
             <o n="GeneratedVisuFbDescription" t="GenericFbDescription">
               <d n="FbMethods" t="CaseInsensitiveHashtable_1" ckt="String" cvt="Guid">
-                <v>GetUpdateRects</v>
-                <v>5d72312f-3614-4b69-badc-4d0a1d22b5b9</v>
+                <v>HasVisibilityAccess</v>
+                <v>19dbf25e-6741-4cde-87da-2c14327b7a3b</v>
                 <v>ContainsPoint</v>
                 <v>66de8a33-d74f-4f8b-a497-d36bc790ecca</v>
-                <v>SetStaticState</v>
-                <v>6a2e44a7-674c-4d48-8a33-71167802dff4</v>
+                <v>HasInputAccess</v>
+                <v>076342f2-9782-4e4e-b92f-84dbedd1f10e</v>
                 <v>HasInputAccessIntern</v>
                 <v>b0d1a386-660a-4251-82ce-19ea5f5a99eb</v>
                 <v>GetTooltip</v>
                 <v>256d4ade-e2e2-4fa1-99ff-f556dd87bfed</v>
+                <v>GetUpdateRects</v>
+                <v>5d72312f-3614-4b69-badc-4d0a1d22b5b9</v>
                 <v>GetNamespace</v>
                 <v>8da2368d-ac27-4fe8-85cd-eb7e52741dd7</v>
                 <v>GetTranslator</v>
@@ -17062,8 +17069,6 @@
                 <v>43b4ac46-df71-42a3-8f0a-a786eadbdced</v>
                 <v>Paint</v>
                 <v>510040ec-81ba-49e9-a0ed-3e0138b9e0be</v>
-                <v>HasVisibilityAccess</v>
-                <v>19dbf25e-6741-4cde-87da-2c14327b7a3b</v>
                 <v>GetElementArray</v>
                 <v>df7ef4b3-a7ea-4bfc-b060-0f901db3c22b</v>
                 <v>SetVisuFlagsInternal</v>
@@ -17076,14 +17081,14 @@
                 <v>fd183d30-dcf7-48f6-8b6e-2b78aad66ab6</v>
                 <v>Initialize</v>
                 <v>fa5b9870-25be-4f05-ad09-6db0311b2332</v>
-                <v>HasInputAccess</v>
-                <v>076342f2-9782-4e4e-b92f-84dbedd1f10e</v>
                 <v>HasVisibilityAccessIntern</v>
                 <v>9b3c9189-2bbb-440a-b07c-f7ddd27a517f</v>
                 <v>GetSurroundingRect</v>
                 <v>aadfa794-5674-4b7f-ba8e-cbf50d69cc5a</v>
                 <v>ElementInfo</v>
                 <v>97a754b2-19ee-4a49-86a9-02310d3bc13a</v>
+                <v>SetStaticState</v>
+                <v>6a2e44a7-674c-4d48-8a33-71167802dff4</v>
                 <v>GetLocalUsergroup</v>
                 <v>5215a36b-f6bb-4a13-b8a0-42d8d74d519c</v>
                 <v>GetName</v>
@@ -17114,10 +17119,10 @@
               <d n="FbMethods" t="CaseInsensitiveHashtable_1" ckt="String" cvt="Guid">
                 <v>FB_Init</v>
                 <v>4d4bf71d-e02a-4057-a31a-083560f745aa</v>
-                <v>FB_Exit</v>
-                <v>4e024774-d24f-42b8-b018-dcdbf37c1ccd</v>
                 <v>FB_Reinit</v>
                 <v>1f038c65-3ed0-4661-9340-8dc8cbe67b12</v>
+                <v>FB_Exit</v>
+                <v>4e024774-d24f-42b8-b018-dcdbf37c1ccd</v>
               </d>
               <v n="FbName">"NotImportant"</v>
               <v n="FbGuid">{3fe91b8b-f147-4554-9645-d6c72bd213f8}</v>
@@ -17212,6 +17217,7 @@
         </o>
       </Data>
       <TypeList>
+        <Type n="ArrayBound">{ef0fabca-c7d4-4f23-8350-10fa7b208ac1}</Type>
         <Type n="ArrayList">System.Collections.ArrayList</Type>
         <Type n="BackgroundSettings">{1038f12c-dd4b-4f96-87a3-a350fe8f3552}</Type>
         <Type n="BasicTypeNode">{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}</Type>

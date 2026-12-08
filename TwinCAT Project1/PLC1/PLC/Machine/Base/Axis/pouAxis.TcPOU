@@ -780,13 +780,11 @@ axis.isAxisStandStill := TRUE;]]></ST>
     </Action>
     <Action Name="actReadNCData" Id="{4a2db1ec-cf80-0edb-2e21-5bdd11b7a724}">
       <Implementation>
-        <ST><![CDATA[osrRead	(	CLK	:= System.StartPulse	);
+        <ST><![CDATA[osrRead(CLK := System.StartPulse);
 
 IF osrRead.Q AND NOT bDone THEN
-	//need to check all ethercat slaves present ok, really, before doing a load of ADS read commands
-	bStartScan := TRUE;
+    bStartScan := TRUE;
 END_IF
-
 
 CASE nState OF
     0: // Idle - wait for start trigger
@@ -796,7 +794,38 @@ CASE nState OF
             bError     := FALSE;
             nErrId     := 0;
             nIndex     := 1;
-            nState     := 10;
+            nState     := 5; // Read total axis count FIRST
+        END_IF
+
+    5: // STEP 0: Trigger read for total number of axes
+        fbReadAxisCount(READ := FALSE); // Guarantee rising edge
+        fbReadAxisCount(
+            NETID    := '',
+            PORT     := 500,
+            IDXGRP   := 16#00001100,
+            IDXOFFS  := 16#00000003,
+            LEN      := SIZEOF(nAxisCount),
+            DESTADDR := ADR(nAxisCount),
+            READ     := TRUE
+        );
+        nState := 6;
+
+    6: // Wait for axis count read to finish
+        fbReadAxisCount(READ := FALSE);
+        IF NOT fbReadAxisCount.BUSY THEN
+            IF fbReadAxisCount.ERR THEN
+                bError := TRUE;
+                nErrId := fbReadAxisCount.ERRID;
+                nState := 0;
+            ELSE
+                Axis.gNumAxisInSystem := nAxisCount;
+                IF Axis.gNumAxisInSystem > 0 THEN
+                    nState := 10;
+                ELSE
+                    bDone  := TRUE;
+                    nState := 0;
+                END_IF
+            END_IF
         END_IF
 
     10: // STEP 1: Trigger read for Axis Name (Group 16#4000, Offset 16#02)
@@ -805,9 +834,10 @@ CASE nState OF
             Axis.axisPresent[nIndex].AxisNumber := 0;
             Axis.axisPresent[nIndex].AxisType   := 0;
             Axis.axisPresent[nIndex].DriveName  := '';
-            nState := 70; // Skip to next axis
+            nState := 80; // Skip string split and go straight to next index
         ELSE
             sAxisName := '';
+            fbReadAds(READ := FALSE); // Guarantee clean 0->1 rising edge
             fbReadAds(
                 NETID    := '',
                 PORT     := 500,
@@ -830,12 +860,13 @@ CASE nState OF
             ELSE
                 Axis.axisPresent[nIndex].AxisName   := sAxisName;
                 Axis.axisPresent[nIndex].AxisNumber := driveGlobals.ncAxis[nIndex].NcToPlc.AxisId;
-                nState := 30; // Proceed to Axis Type
+                nState := 30;
             END_IF
         END_IF
 
     30: // STEP 2: Trigger read for Axis Type (Group 16#4000, Offset 16#03)
         nAxisType := 0;
+        fbReadAds(READ := FALSE); // Guarantee clean 0->1 rising edge
         fbReadAds(
             NETID    := '',
             PORT     := 500,
@@ -856,12 +887,13 @@ CASE nState OF
                 nState := 0;
             ELSE
                 Axis.axisPresent[nIndex].AxisType := nAxisType;
-                nState := 50; // Proceed to NC Drive Name
+                nState := 50;
             END_IF
         END_IF
 
     50: // STEP 3: Trigger read for NC Drive Name (Group 16#7000, Offset 16#02)
         sDriveName := '';
+        fbReadAds(READ := FALSE); // Guarantee clean 0->1 rising edge
         fbReadAds(
             NETID    := '',
             PORT     := 500,
@@ -877,8 +909,6 @@ CASE nState OF
         fbReadAds(READ := FALSE);
         IF NOT fbReadAds.BUSY THEN
             IF fbReadAds.ERR THEN
-                // Note: Virtual/Encoder-only axes might not have a Drive object (Error 1804/0x70C).
-                // Clear name and continue instead of aborting if that happens:
                 IF fbReadAds.ERRID = 16#70C THEN
                     Axis.axisPresent[nIndex].DriveName := '';
                     nState := 70;
@@ -892,62 +922,23 @@ CASE nState OF
                 nState := 70;
             END_IF
         END_IF
-		
-	70:
-		F_SplitStringAtSpace(	sInput :=  Axis.axisPresent[nIndex].AxisName,
-			str1   => Axis.axisPresent[nIndex].AxisDef,    // Output: 'Z1'
-   			str2   => Axis.axisPresent[nIndex].AxisName     // Output: 'Axis'
-			);
-		nState := 80;		 
-		
+
+    70:
+        F_SplitStringAtSpace(
+            sInput := Axis.axisPresent[nIndex].AxisName,
+            str1   => Axis.axisPresent[nIndex].AxisDef,
+            str2   => Axis.axisPresent[nIndex].AxisName
+        );
+        nState := 80;
 
     80: // Increment index or finish
-        IF nIndex < 16 THEN
+        IF nIndex < Axis.gNumAxisInSystem THEN
             nIndex := nIndex + 1;
             nState := 10;
         ELSE
             bDone  := TRUE;
-            nState := 100;
+            nState := 0;
         END_IF
-		
-		
-	100:
-	fbReadAxisCount(
-    READ     := FALSE
-	);
-	nState := 110;
-	
-	110:
-	fbReadAxisCount(
-    NETID    := '',               // Local target
-    PORT     := 500,              // NC-Task 1 SAF default ADS port
-    IDXGRP   := 16#00001100,      // Ring-0-Manager State group
-    IDXOFFS  := 16#00000003,      // Offset 0x03 = Number of axes
-    LEN      := SIZEOF(nAxisCount),
-    DESTADDR := ADR(nAxisCount),
-    READ     := TRUE
-	);
-	
-	nState := 120;
-	
-	120:
-	fbReadAxisCount(READ     := FALSE	);
-	
-	IF NOT fbReadAxisCount.BUSY THEN
-		 IF fbReadAxisCount.ERR THEN
-                bError := TRUE;
-                nErrId := fbReadAxisCount.ERRID;
-                nState := 0;
-            ELSE
-               nState := 130; // next
-			   Axis.gNumAxisInSystem := nAxisCount;
-            END_IF
-	END_IF
-	
-	130:
-	nState := 0;
-	
-		
 END_CASE]]></ST>
       </Implementation>
     </Action>
@@ -993,41 +984,8 @@ retvall := memcpy( destAddr := ADR(Axis.axisSelected),
       <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="pouAxis.actReadNCData">
-      <LineId Id="221" Count="1" />
-      <LineId Id="216" Count="0" />
-      <LineId Id="218" Count="0" />
-      <LineId Id="220" Count="0" />
-      <LineId Id="219" Count="0" />
-      <LineId Id="217" Count="0" />
-      <LineId Id="215" Count="0" />
-      <LineId Id="92" Count="103" />
-      <LineId Id="205" Count="1" />
-      <LineId Id="209" Count="3" />
-      <LineId Id="214" Count="0" />
-      <LineId Id="208" Count="0" />
-      <LineId Id="196" Count="8" />
-      <LineId Id="224" Count="0" />
-      <LineId Id="229" Count="1" />
-      <LineId Id="232" Count="0" />
-      <LineId Id="238" Count="0" />
-      <LineId Id="231" Count="0" />
-      <LineId Id="225" Count="0" />
-      <LineId Id="251" Count="0" />
-      <LineId Id="241" Count="9" />
-      <LineId Id="240" Count="0" />
-      <LineId Id="255" Count="0" />
-      <LineId Id="271" Count="1" />
-      <LineId Id="269" Count="0" />
-      <LineId Id="273" Count="0" />
-      <LineId Id="252" Count="0" />
-      <LineId Id="258" Count="5" />
-      <LineId Id="267" Count="0" />
-      <LineId Id="256" Count="1" />
-      <LineId Id="253" Count="1" />
-      <LineId Id="266" Count="0" />
-      <LineId Id="265" Count="0" />
-      <LineId Id="228" Count="0" />
-      <LineId Id="34" Count="0" />
+      <LineId Id="170" Count="158" />
+      <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="pouAxis.actSelectAxis">
       <LineId Id="2" Count="14" />
